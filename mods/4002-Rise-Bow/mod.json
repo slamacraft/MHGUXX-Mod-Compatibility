@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "4002-Rise-Bow",
   "name": "崛起弓箭",
-  "version": "4.0.1",
+  "version": "4.0.26",
   "owner": "MHRelink (owner unassigned)",
   "group": "rm-api",
   "kind": "native",
@@ -13,9 +13,9 @@
     17
   ],
   "evidence": {
-    "hooks": "RM-API-20261229 / outside.csv (Windows GU 1.4.0)",
-    "resources": "Loose paths only. ARC members unverified unless listed.",
-    "content": "Registration metadata or shipped catalog. ID ranges are inclusive. References and aliases are excluded."
+    "hooks": "Windows x64 · Relink 1.1-preview · GU 1.4.0 · F1 capture of 4.0.26 alone after swapping scrolls and shooting. 65 callbacks and 8 patches, including two callbacks at 0x2e9720. Preserve r1|r2 at 0x53a0f8. The optional 0xe79e8 handler sets result only at the two local quest reminder checks.",
+    "resources": "Release e40a4b65 · 57 loose romfs paths verified against the universal package. Eight private LMT names verified in source. No ARC member claims or fixed motion slots.",
+    "content": "Style 4002 for bow (W10), zero Hunter Art slots. Confirmed by the accepted GU batch and source. Native ABI 17 and four required host exports verified at initialization."
   },
   "claims": [
     {
@@ -26,7 +26,10 @@
   "archives": {},
   "notes": [
     "Windows x64 / Android ARM64 通用原生版",
-    "Style 4002 / W10 / art slots 0"
+    "Style 4002 / W10 / art slots 0",
+    "Effekseer、联机显示与接任务提醒过滤按宿主能力启用。未提供实时特效接口时可用兼容绘制。",
+    "0x66f0a8、0x678894、0x793424 在本地崛起弓生效时临时屏蔽菜单的 ZR 输入，并在转发后恢复该键。仅在入口校验通过时安装。",
+    "切书与射击时部分 AROUND 回调会提前返回。与其他武器共用入口时需核对加载顺序、实际风格和回调计数。手机端未做本次混装实测。"
   ],
   "files": [
     "romfs/nativeNX/arc/bowrt/rise_bow_audio.arc",
@@ -51,13 +54,33 @@
     "romfs/nativeNX/effect/rise_bow/hd_fire_HQ_NOMIP.tex",
     "romfs/nativeNX/effect/rise_bow/hd_flare_GSM_HQ_NOMIP.tex",
     "romfs/nativeNX/effect/rise_bow/hd_wing_GSM_HQ_NOMIP.tex",
+    "romfs/nativeNX/effect/rise_bow/hdraw.mod",
+    "romfs/nativeNX/effect/rise_bow/hdraw.mrl",
+    "romfs/nativeNX/effect/rise_bow/hdraw_HQ_NOMIP.tex",
+    "romfs/nativeNX/effect/rise_bow/hf.pel",
+    "romfs/nativeNX/effect/rise_bow/hf0.efl",
     "romfs/nativeNX/effect/rise_bow/horbt.mod",
     "romfs/nativeNX/effect/rise_bow/horbt.mrl",
     "romfs/nativeNX/effect/rise_bow/io.pel",
     "romfs/nativeNX/effect/rise_bow/io0.efl",
     "romfs/nativeNX/effect/rise_bow/orbit_HQ_NOMIP.tex",
+    "romfs/nativeNX/effect/rise_bow/qf.pel",
+    "romfs/nativeNX/effect/rise_bow/qf0.efl",
+    "romfs/nativeNX/effect/rise_bow/qglow.mod",
+    "romfs/nativeNX/effect/rise_bow/qglow.mrl",
+    "romfs/nativeNX/effect/rise_bow/qglow_HQ_NOMIP.tex",
     "romfs/nativeNX/effect/rise_bow/sc.pel",
     "romfs/nativeNX/effect/rise_bow/sc0.efl",
+    "romfs/nativeNX/effect/rise_bow/wdash.mod",
+    "romfs/nativeNX/effect/rise_bow/wdash.mrl",
+    "romfs/nativeNX/effect/rise_bow/wdash_HQ_NOMIP.tex",
+    "romfs/nativeNX/effect/rise_bow/wglow.mod",
+    "romfs/nativeNX/effect/rise_bow/wglow.mrl",
+    "romfs/nativeNX/effect/rise_bow/wglow_HQ_NOMIP.tex",
+    "romfs/nativeNX/effect/rise_bow/wt.pel",
+    "romfs/nativeNX/effect/rise_bow/wt0.efl",
+    "romfs/nativeNX/effect/rise_bow/ww.pel",
+    "romfs/nativeNX/effect/rise_bow/ww0.efl",
     "romfs/nativeNX/player/mot/rise_bow/aim_charge.lmt",
     "romfs/nativeNX/player/mot/rise_bow/aim_upper.lmt",
     "romfs/nativeNX/player/mot/rise_bow_dodge/dodgebolt.lmt",
@@ -66,5 +89,21 @@
     "romfs/nativeNX/player/mot/rise_bow_field/m_0.lmt",
     "romfs/nativeNX/player/mot/rise_bow_hd/herculean_draw.lmt",
     "romfs/nativeNX/player/mot/rise_bow_sd/sheathe_draw.lmt"
+  ],
+  "motion_banks": [
+    "player\\mot\\rise_bow\\aim_charge",
+    "player\\mot\\rise_bow\\aim_upper",
+    "player\\mot\\rise_bow_dodge\\dodgebolt",
+    "player\\mot\\rise_bow_dragon\\dragon_piercer",
+    "player\\mot\\rise_bow_field\\f_0",
+    "player\\mot\\rise_bow_field\\m_0",
+    "player\\mot\\rise_bow_hd\\herculean_draw",
+    "player\\mot\\rise_bow_sd\\sheathe_draw"
+  ],
+  "exports": [
+    "rm_native_call_arm",
+    "rm_native_guest_callback_add",
+    "rm_native_hud_add",
+    "rm_native_register_content_v1"
   ]
 }
